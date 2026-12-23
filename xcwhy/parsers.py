@@ -174,8 +174,18 @@ def xcresult_issues_to_text(payload: Any) -> str:
     def walk(node: Any) -> None:
         if isinstance(node, dict):
             message = node.get("message")
+            if not isinstance(message, str) or not message.strip():
+                # Some schema revisions label the same field "title" or "detail".
+                # Only trust those when the object also says it is an issue.
+                marker = str(node.get("issueType", node.get("severity", node.get("category", "")))).lower()
+                if marker and any(word in marker for word in ("error", "warning", "issue")):
+                    for key in ("title", "detail", "description"):
+                        candidate = node.get(key)
+                        if isinstance(candidate, str) and candidate.strip():
+                            message = candidate
+                            break
             if isinstance(message, str) and message.strip():
-                kind = str(node.get("issueType", node.get("type", ""))).lower()
+                kind = str(node.get("issueType", node.get("severity", node.get("type", "")))).lower()
                 severity = "warning" if "warning" in kind else "error"
                 text = "%s: %s" % (severity, message.strip())
                 location = _issue_location(node)
