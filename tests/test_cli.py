@@ -68,6 +68,11 @@ class TestLogCommand(CliTestCase):
         self.assertEqual(code, EXIT_USAGE)
         self.assertIn("xcwhy:", err)
 
+    def test_missing_xcresult_bundle_exits_two(self):
+        code, _, err = run_cli(["xcresult", os.path.join(self.tmp, "nope.xcresult")])
+        self.assertEqual(code, EXIT_USAGE)
+        self.assertIn("no such .xcresult bundle", err)
+
     def test_no_colour_flag_removes_escapes(self):
         path = self.write_log("build.log", LOGS["signing_profile"])
         _, out, _ = run_cli(["log", path, "--no-color"])
