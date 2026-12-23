@@ -73,6 +73,8 @@ def run_and_capture(
                 sys.stdout.flush()
         code = process.wait()
     finally:
+        if process.stdout is not None:
+            process.stdout.close()
         if handle is not None:
             handle.close()
     return code, "".join(collected)
