@@ -1,0 +1,35 @@
+name: A signature worth knowing
+description: Propose a failure signature so xcwhy can recognise it next time.
+labels: ["rule"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Rules live in `xcwhy/rules.py`. A rule needs a pattern, a reason, a fix and a
+        fixture in `tests/fixtures.py`, so a proposal with a real log excerpt is most
+        of the work.
+  - type: textarea
+    id: log
+    attributes:
+      label: The log lines
+      description: The smallest excerpt that shows the failure, with private paths removed.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: cause
+    attributes:
+      label: What was actually wrong
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: What fixed it
+    validations:
+      required: true
+  - type: input
+    id: frequency
+    attributes:
+      label: How often you hit it
+      description: Roughly, and whether it is specific to CI or to one Xcode version
