@@ -104,3 +104,11 @@ class TestXcresultFlattening(unittest.TestCase):
     def test_unknown_shapes_are_walked_not_guessed(self):
         payload = {"a": [{"b": {"message": "deep message", "issueType": "Error"}}]}
         self.assertIn("error: deep message", parsers.xcresult_issues_to_text(payload))
+
+    def test_a_renamed_message_field_is_picked_up_when_it_is_marked_as_an_issue(self):
+        payload = {"issues": [{"issueType": "Error", "title": "renamed field message"}]}
+        self.assertIn("error: renamed field message", parsers.xcresult_issues_to_text(payload))
+
+    def test_a_title_without_an_issue_marker_is_ignored(self):
+        payload = {"things": [{"title": "just a label"}]}
+        self.assertEqual(parsers.xcresult_issues_to_text(payload), "")
