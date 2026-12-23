@@ -169,12 +169,12 @@ failure is diagnosed from the compiler's own output. Where the Xcode in use can 
 package by scheme, it also produces an `.xcresult` bundle and reads it back through
 `xcresulttool`.
 
-Continuous integration runs the unit suite on Linux, macOS and Windows with Python 3.12
-and 3.13, runs it again on the declared floor of Python 3.9 in a container where the
-package is installed with pip and the `xcwhy` console script is exercised, and runs the
-integration suite on `macos-15` and `macos-26` runners against the Xcode those images
-ship. The workflow is `.github/workflows/ci.yml` and the badge at the top of this file is
-its result.
+Continuous integration runs the unit suite on Linux and Windows with Python 3.12 and
+3.13, runs it again on the declared floor of Python 3.9 in a container where the package
+is installed with pip and the `xcwhy` console script is exercised, and on a macOS runner
+with the real Xcode it runs the unit suite and then the integration suite, which builds a
+Swift package that fails and reads the `.xcresult` it leaves behind. The workflow is
+`.github/workflows/ci.yml` and the badge at the top of this file is its result.
 
 ## Limits
 
