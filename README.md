@@ -181,9 +181,10 @@ its result.
 - It explains, it does not fix. Nothing in the project is edited for you.
 - A failure that is not in the catalogue gets the first error line and an invitation to
   send the log, not a guess.
-- Reading an `.xcresult` goes through `xcresulttool`, and Apple changes that JSON between
-  Xcode versions. The reader walks the tree instead of hard-coding paths so it survives
-  most of that, but a future Xcode can still break it.
+- Reading an `.xcresult` goes through `xcresulttool`. It asks for the bundle's own build
+  log first, which is the same text `xcwhy log` handles, and only falls back to the JSON
+  object tree for older Xcode versions. Apple does change that tool between releases, so
+  a future Xcode can still break it, and the error says which routes it tried.
 - The output is English only.
 
 ## Contributing
