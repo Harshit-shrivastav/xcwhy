@@ -16,17 +16,32 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-14, windows-latest]
-        python: ["3.9", "3.12"]
+        os: [ubuntu-latest, macos-15, windows-latest]
+        python: ["3.12", "3.13"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
-      - name: Install
-        run: python -m pip install --upgrade pip && python -m pip install .
+      - name: Python version
+        run: python -V
       - name: Byte-compile everything
         run: python -m compileall -q xcwhy tests
+      - name: Unit tests
+        run: python -m unittest tests.test_parsers tests.test_rules tests.test_cli -v
+
+  floor:
+    name: declared floor (python 3.9, container)
+    runs-on: ubuntu-latest
+    container: python:3.9-slim
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install the package the way a user would
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install .
+      - name: The console script works
+        run: xcwhy rules
       - name: Unit tests
         run: python -m unittest tests.test_parsers tests.test_rules tests.test_cli -v
 
@@ -36,18 +51,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-14, macos-15]
+        os: [macos-15, macos-26]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Install
-        run: python -m pip install .
+      - uses: actions/checkout@v7
       - name: Show the toolchain under test
         run: |
           xcodebuild -version
           swift --version
           xcrun --find xcresulttool
       - name: Integration tests against the real toolchain
-        run: python -m unittest tests.test_macos -v
+        run: python3 -m unittest tests.test_macos -v
