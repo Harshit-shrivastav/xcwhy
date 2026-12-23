@@ -1,0 +1,41 @@
+name: Something diagnosed wrong
+description: A log that xcwhy misread, or a build that failed with no useful diagnosis.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. The most useful thing you can attach is the failing log.
+        `xcwhy log --json build.log` gives the parsed view without the rest of the log.
+  - type: input
+    id: version
+    attributes:
+      label: xcwhy version
+      description: Output of `xcwhy --version`
+    validations:
+      required: true
+  - type: input
+    id: toolchain
+    attributes:
+      label: Xcode and macOS version
+      description: Output of `xcodebuild -version` and `sw_vers -productVersion`
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What xcwhy said
+      description: Paste the output, or the `root_cause` block from `--json`
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What the real cause was
+      description: If you worked it out by hand, this is what makes a new rule possible
+  - type: textarea
+    id: log
+    attributes:
+      label: Log excerpt
+      description: The lines around the first error. Remove anything private first.
+      render: shell
